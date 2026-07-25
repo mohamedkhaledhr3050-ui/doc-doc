@@ -1,4 +1,4 @@
-package docDoc.develop.doc_doc
+package com.example.doc_doc
 
 import io.flutter.embedding.android.FlutterActivity
 
