@@ -30,7 +30,7 @@ class OnboardingView extends StatelessWidget {
                       Text(
                         "Manage and schedule all of your medical appointments easily with Docdoc to get a new experience.",
                         textAlign: TextAlign.center,
-                        style: Styles.font15gray400,
+                        style: Styles.font14grayRegular,
                       ),
                       Gap(32.h),
                       CustomButton(

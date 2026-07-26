@@ -10,17 +10,15 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          padding: REdgeInsets.symmetric(vertical: 14),
-          backgroundColor: AppColors.primary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        ),
-        child: Text(title, style: Styles.font16white400,),
+    return ElevatedButton(
+      onPressed: onTap,
+      style: ElevatedButton.styleFrom(
+        fixedSize: Size(double.maxFinite, 52.h),
+        padding: REdgeInsets.symmetric(vertical: 14),
+        backgroundColor: AppColors.primary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       ),
+      child: Text(title, style: Styles.font16whiteSemiBold,),
     );
   }
 }

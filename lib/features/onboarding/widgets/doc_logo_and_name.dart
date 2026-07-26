@@ -14,7 +14,7 @@ class DocLogoAndName extends StatelessWidget {
       children: [
         SvgPicture.asset("assets/svgs/doc_doc_logo.svg"),
         Gap(10.w),
-        Text("DocDoc", style:  Styles.font24black700weight,)
+        Text("DocDoc", style:  Styles.font24blackBold,)
       ],
     );
   }
