@@ -1,5 +1,4 @@
 import 'package:doc_doc/core/theming/styles.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,6 +15,8 @@ class CustomTxtFormField extends StatefulWidget {
     this.suffixIcon,
     this.contentPadding,
     this.backgroundColor,
+    this.controller,
+    required this.validator
   });
 
   final EdgeInsetsGeometry? contentPadding;
@@ -26,6 +27,8 @@ class CustomTxtFormField extends StatefulWidget {
   final Widget? suffixIcon;
   final String hintText;
   final Color? backgroundColor;
+  final TextEditingController? controller;
+  final String? Function(String?) validator;
 
   @override
   State<CustomTxtFormField> createState() => _CustomTxtFormFieldState();
@@ -43,6 +46,8 @@ class _CustomTxtFormFieldState extends State<CustomTxtFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: widget.controller,
+      validator: widget.validator,
       obscureText: _obscureText,
       style: Styles.font14darkBlueMedium,
       decoration: InputDecoration(
@@ -84,6 +89,20 @@ class _CustomTxtFormFieldState extends State<CustomTxtFormField> {
                 width: 1.3,
               ),
             ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16.r),
+          borderSide: const BorderSide(
+              color: Colors.red,
+              width: 1.3,
+          )
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16.r),
+            borderSide: const BorderSide(
+              color: Colors.red,
+              width: 1.3,
+            )
+        ),
       ),
     );
   }

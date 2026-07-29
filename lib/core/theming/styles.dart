@@ -42,6 +42,12 @@ abstract final class Styles {
       color: AppColors.darkBlue
   );
 
+  static TextStyle font15darkBlueMedium = TextStyle(
+      fontWeight: FontWeightHelper.medium,
+      fontSize: 15.sp,
+      color: AppColors.darkBlue
+  );
+
   static TextStyle font13blueRegular = TextStyle(
       fontWeight: FontWeightHelper.regular,
       fontSize: 13.sp,
@@ -57,6 +63,12 @@ abstract final class Styles {
   static TextStyle font13blueSemiBold = TextStyle(
       fontWeight: FontWeightHelper.semibold,
       fontSize: 13.sp,
+      color: AppColors.primary
+  );
+
+  static TextStyle font14blueSemiBold = TextStyle(
+      fontWeight: FontWeightHelper.semibold,
+      fontSize: 14.sp,
       color: AppColors.primary
   );
 
