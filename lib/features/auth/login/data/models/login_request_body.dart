@@ -1,0 +1,10 @@
+import 'package:json_annotation/json_annotation.dart';
+part 'login_request_body.g.dart';
+
+@JsonSerializable()
+class LoginRequestBody {
+  final String email, password;
+  LoginRequestBody({required this.password, required this.email});
+
+  Map<String, dynamic> toJson()=> _$LoginRequestBodyToJson(this);
+}

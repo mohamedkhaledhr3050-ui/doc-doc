@@ -1,22 +1,19 @@
 import 'package:doc_doc/core/resources/app_strings.dart';
 import 'package:doc_doc/core/shared_widgets/custom_button.dart';
-import 'package:doc_doc/core/shared_widgets/custom_txt_form_field.dart';
 import 'package:doc_doc/core/theming/styles.dart';
+import 'package:doc_doc/features/auth/login/data/models/login_request_body.dart';
+import 'package:doc_doc/features/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:doc_doc/features/auth/login/presentation/widgets/already_have_account_text.dart';
+import 'package:doc_doc/features/auth/login/presentation/widgets/email_and_password.dart';
+import 'package:doc_doc/features/auth/login/presentation/widgets/login_bloc_listener.dart';
 import 'package:doc_doc/features/auth/login/presentation/widgets/terms_and_conditions_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-class LoginView extends StatefulWidget {
+class LoginView extends StatelessWidget {
   const LoginView({super.key});
-
-  @override
-  State<LoginView> createState() => _LoginViewState();
-}
-
-class _LoginViewState extends State<LoginView> {
-  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -34,35 +31,27 @@ class _LoginViewState extends State<LoginView> {
                   Gap(8.h),
                   Text(AppStrings.loginDesc, style: Styles.font14grayRegular),
                   Gap(36.h),
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        CustomTxtFormField(hintText: AppStrings.email),
-                        Gap(18.h),
-                        CustomTxtFormField(
-                          hintText: AppStrings.password,
-                          isPassword: true,
-                        ),
-                        Gap(24.h),
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: TextButton(
-                            onPressed: () {},
-                            child: Text(
-                              AppStrings.forgotPassword,
-                              style: Styles.font13blueRegular,
-                            ),
+                  Column(
+                    children: [
+                      const EmailAndPassword(),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            AppStrings.forgotPassword,
+                            style: Styles.font13blueRegular,
                           ),
                         ),
-                        Gap(32.h),
-                        CustomButton(title: AppStrings.login, onTap: (){}),
-                        Gap(30.h),
-                        TermsAndConditionsText(),
-                        Gap(60.h),
-                        AlreadyHaveAccountText(),
-                      ],
-                    ),
+                      ),
+                      Gap(32.h),
+                      CustomButton(title: AppStrings.login, onTap: () {validateToLoin(context);}),
+                      Gap(30.h),
+                      const TermsAndConditionsText(),
+                      Gap(60.h),
+                      const AlreadyHaveAccountText(),
+                      const LoginBlocListener()
+                    ],
                   ),
                 ],
               ),
@@ -71,5 +60,16 @@ class _LoginViewState extends State<LoginView> {
         ),
       ),
     );
+  }
+
+  void validateToLoin(BuildContext context) {
+    if (context.read<LoginCubit>().formKey.currentState!.validate()) {
+      context.read<LoginCubit>().emitLoginStates(
+        LoginRequestBody(
+          password: context.read<LoginCubit>().passwordController.text,
+          email: context.read<LoginCubit>().emailController.text,
+        ),
+      );
+    }
   }
 }

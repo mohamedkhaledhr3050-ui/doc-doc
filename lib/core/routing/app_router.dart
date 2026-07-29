@@ -1,7 +1,11 @@
+import 'package:doc_doc/core/di/dependency_injection.dart';
 import 'package:doc_doc/core/routing/routes.dart';
+import 'package:doc_doc/features/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:doc_doc/features/auth/login/presentation/view/login_view.dart';
+import 'package:doc_doc/features/home/presentaion/view/home_view.dart';
 import 'package:doc_doc/features/onboarding/view/onboarding_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppRouter {
   Route generateRoute(RouteSettings settings) {
@@ -11,7 +15,17 @@ class AppRouter {
         return MaterialPageRoute(builder: (context) => const OnboardingView());
 
       case Routes.login:
-        return MaterialPageRoute(builder: (context) => const LoginView());
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider(
+            create: (context) => getIt.get<LoginCubit>(),
+            child: const LoginView(),
+          ),
+        );
+
+      case Routes.home:
+        return MaterialPageRoute(
+          builder: (context) => const HomeView(),
+        );
 
       default:
         return MaterialPageRoute(
