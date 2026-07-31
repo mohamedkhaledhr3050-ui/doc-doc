@@ -1,9 +1,8 @@
 import 'package:doc_doc/core/resources/app_strings.dart';
 import 'package:doc_doc/core/shared_widgets/custom_button.dart';
 import 'package:doc_doc/core/theming/styles.dart';
-import 'package:doc_doc/features/auth/login/data/models/login_request_body.dart';
 import 'package:doc_doc/features/auth/login/presentation/cubit/login_cubit.dart';
-import 'package:doc_doc/features/auth/login/presentation/widgets/already_have_account_text.dart';
+import 'package:doc_doc/features/auth/login/presentation/widgets/dont_have_account_text.dart';
 import 'package:doc_doc/features/auth/login/presentation/widgets/email_and_password.dart';
 import 'package:doc_doc/features/auth/login/presentation/widgets/login_bloc_listener.dart';
 import 'package:doc_doc/features/auth/login/presentation/widgets/terms_and_conditions_text.dart';
@@ -49,7 +48,7 @@ class LoginView extends StatelessWidget {
                       Gap(30.h),
                       const TermsAndConditionsText(),
                       Gap(60.h),
-                      const AlreadyHaveAccountText(),
+                      const DontHaveAccountText(),
                       const LoginBlocListener()
                     ],
                   ),
@@ -64,12 +63,7 @@ class LoginView extends StatelessWidget {
 
   void validateToLoin(BuildContext context) {
     if (context.read<LoginCubit>().formKey.currentState!.validate()) {
-      context.read<LoginCubit>().emitLoginStates(
-        LoginRequestBody(
-          password: context.read<LoginCubit>().passwordController.text,
-          email: context.read<LoginCubit>().emailController.text,
-        ),
-      );
+      context.read<LoginCubit>().emitLoginStates();
     }
   }
 }

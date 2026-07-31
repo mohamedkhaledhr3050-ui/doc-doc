@@ -18,6 +18,13 @@ import '../../features/auth/login/data/repos_impelmentaion/login_repo_impl.dart'
 import '../../features/auth/login/domain/repos/login_repo.dart' as _i983;
 import '../../features/auth/login/domain/usecase/login_use_case.dart' as _i79;
 import '../../features/auth/login/presentation/cubit/login_cubit.dart' as _i126;
+import '../../features/auth/signup/data/repo_implementation/sign_up_repo_impl.dart'
+    as _i620;
+import '../../features/auth/signup/domain/repos/sign_up_repo.dart' as _i943;
+import '../../features/auth/signup/domain/usecase/sign_up_use_case.dart'
+    as _i678;
+import '../../features/auth/signup/presentation/cubit/sign_up_cubit.dart'
+    as _i697;
 import '../networking/api_module.dart' as _i684;
 import '../networking/api_service.dart' as _i700;
 
@@ -31,11 +38,20 @@ extension GetItInjectableX on _i174.GetIt {
     final apiModule = _$ApiModule();
     gh.singleton<_i361.Dio>(() => apiModule.dio);
     gh.singleton<_i700.ApiService>(() => apiModule.apiService);
+    gh.factory<_i943.SignUpRepo>(
+      () => _i620.SignUpRepoImpl(gh<_i700.ApiService>()),
+    );
     gh.factory<_i983.LoginRepo>(
       () => _i880.LoginRepoImpl(gh<_i700.ApiService>()),
     );
+    gh.singleton<_i678.SignUpUseCase>(
+      () => _i678.SignUpUseCase(gh<_i943.SignUpRepo>()),
+    );
     gh.singleton<_i79.LoginUseCase>(
       () => _i79.LoginUseCase(gh<_i983.LoginRepo>()),
+    );
+    gh.factory<_i697.SignUpCubit>(
+      () => _i697.SignUpCubit(gh<_i678.SignUpUseCase>()),
     );
     gh.factory<_i126.LoginCubit>(
       () => _i126.LoginCubit(gh<_i79.LoginUseCase>()),

@@ -29,4 +29,37 @@ class Validators {
 
     return null;
   }
+
+
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.nameIsRequired;
+    }
+    if (value.length < 2) {
+      return AppStrings.nameIsTooShot;
+    }
+    return null;
+  }
+
+  static String? validatePhone(String? value) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.phoneIsRequired;
+    }
+    final phoneRegex = RegExp(r'^(010|011|012|015)\d{8}$');
+
+    if (!phoneRegex.hasMatch(value)) {
+      return AppStrings.plsEnterValidPhone;
+    }
+    return null;
+  }
+
+  static String? validateConfirmPassword(String? value, String password) {
+    if (value == null || value.isEmpty) {
+      return AppStrings.passwordIsRequired;
+    }
+    if (value != password) {
+      return AppStrings.passwordsDoNotMatch;
+    }
+    return null;
+  }
 }
