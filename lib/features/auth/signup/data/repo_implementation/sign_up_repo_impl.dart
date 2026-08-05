@@ -1,5 +1,4 @@
 import 'package:doc_doc/core/networking/api_error_handler.dart';
-import 'package:doc_doc/core/networking/api_error_model.dart';
 import 'package:doc_doc/core/networking/api_result.dart';
 import 'package:doc_doc/core/networking/api_service.dart';
 import 'package:doc_doc/features/auth/signup/data/models/sign_up_request_body.dart';

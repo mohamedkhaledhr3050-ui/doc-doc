@@ -18,13 +18,6 @@ class EmailAndPassword extends StatefulWidget {
 class _EmailAndPasswordState extends State<EmailAndPassword> {
 
   @override
-  void dispose() {
-    context.read<LoginCubit>().passwordController.dispose();
-    context.read<LoginCubit>().emailController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Form(
       key: context.read<LoginCubit>().formKey,

@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:doc_doc/core/theming/app_colors.dart';
 import 'package:doc_doc/core/theming/font_weight_helper.dart';

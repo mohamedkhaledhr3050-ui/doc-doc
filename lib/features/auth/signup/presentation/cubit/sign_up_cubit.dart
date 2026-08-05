@@ -41,4 +41,14 @@ class SignUpCubit extends Cubit<SignUpState> {
       },
     );
   }
+
+  @override
+  Future<void> close() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    passwordConfirmationController.dispose();
+    return super.close();
+  }
 }

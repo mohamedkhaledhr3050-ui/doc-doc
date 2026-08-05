@@ -1,3 +1,4 @@
+
 allprojects {
     repositories {
         google()
@@ -20,5 +21,6 @@ subprojects {
 }
 
 tasks.register<Delete>("clean") {
+    description = ""
     delete(rootProject.layout.buildDirectory)
 }
